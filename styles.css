@@ -212,6 +212,14 @@ img { display: block; max-width: 100%; height: auto; }
 .mini-card h3 { font-size: 19px; font-weight: 600; }
 .mini-card > p:not(.mini-meta) { color: var(--muted); font-size: 15px; }
 
+/* ---------- Papers ---------- */
+.pubs { max-width: 820px; list-style: none; margin: 0; padding: 0; }
+.pub { padding: 20px 0 22px; border-top: 1px solid var(--line); }
+.pub h3 { font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -.005em; }
+.pub-authors { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.pub-authors strong { font-weight: 600; color: var(--text); }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-top: 4px; font-size: 14px; color: var(--dim); }
+
 /* ---------- Interests ---------- */
 .segmented { display: flex; gap: 22px; }
 .segmented button {
@@ -318,9 +326,9 @@ img { display: block; max-width: 100%; height: auto; }
 
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 32px); }
-  .topbar-inner { gap: 12px; height: 56px; }
+  .topbar-inner { gap: 10px; height: 56px; }
   .brand-name { display: none; }
-  .nav { gap: 18px; }
+  .nav { gap: 14px; }
   .nav a { font-size: 14.5px; }
   .hero { padding: 48px 0 32px; }
   .now-card { max-width: none; }
