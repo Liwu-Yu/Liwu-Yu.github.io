@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eff1f5">
-  <meta name="description" content="Liwu Yu, computer science M.S. student at UCLA. Human–AI interaction, AI for science, and multi-robot systems.">
-  <title>Liwu Yu</title>
+  <meta name="description" content="Liwu Yu, computer science M.S. student at UCLA. I study how people delegate work to AI agents in scientific research and robotics.">
+  <title>Liwu Yu · Computer Science at UCLA</title>
   <link rel="canonical" href="https://liwu-yu.github.io/">
   <!-- Link previews (iMessage, Slack, LinkedIn, X) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Liwu Yu">
   <meta property="og:title" content="Liwu Yu">
-  <meta property="og:description" content="Computer science M.S. student at UCLA. Human–AI interaction, AI for science, and multi-robot systems.">
+  <meta property="og:description" content="Computer science M.S. student at UCLA. I study how people delegate work to AI agents in scientific research and robotics.">
   <meta property="og:url" content="https://liwu-yu.github.io/">
   <meta property="og:image" content="https://liwu-yu.github.io/assets/og-robot.png">
   <meta property="og:image:width" content="2400">
@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Atkinson+Hyperlegible+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261127-papers">
-  <script src="script.js?v=20261019-safari-theme" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261211-research">
+  <script src="script.js?v=20261211-research" defer></script>
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true">
@@ -64,28 +64,26 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
+      <div class="identity">
         <h1 id="hero-title">Liwu Yu</h1>
-        <p class="lead">
-          I build AI systems for
-          <span class="rotator" aria-hidden="true"><span class="rotator-word">scientific discovery</span>.</span><span class="sr-only">scientific discovery, human–AI collaboration, and reliable robot teams.</span>
-        </p>
-        <p class="sub">Computer science M.S. student at UCLA.</p>
-        <div class="link-row">
-          <a href="https://github.com/Liwu-Yu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-          <a href="https://www.linkedin.com/in/liwuyu0124" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-          <a href="#contact" aria-label="Email address, in Contact" title="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
-        </div>
+        <p class="affiliation">M.S. student in Computer Science at UCLA</p>
       </div>
-
-      <aside class="now-card" aria-label="Right now">
-        <div class="now-head">
-          <span>Right now</span>
-          <span class="now-place">Los Angeles</span>
-        </div>
-        <p class="now-time"><time id="la-time">--:--</time></p>
-        <p class="now-status" id="la-status">Liwu is probably building something.</p>
-      </aside>
+      <div class="intro">
+        <p class="lead">I study how people delegate work to AI agents.</p>
+        <nav class="profile-links" aria-label="Profile">
+          <a href="assets/Liwu_Yu_CV.pdf" target="_blank" rel="noopener" aria-label="Liwu Yu’s CV (PDF)">CV</a>
+          <a href="#contact"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+          <a href="https://github.com/Liwu-Yu" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/liwuyu0124" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        </nav>
+      </div>
+      <div class="profile-aside">
+        <img class="avatar" src="assets/liwu.webp" width="800" height="1000" alt="Liwu Yu" fetchpriority="high">
+        <aside class="now-card" aria-label="Right now">
+          <span>Los Angeles · <time id="la-time"></time></span>
+          <span id="la-status"></span>
+        </aside>
+      </div>
     </section>
 
     <!-- Research -->
@@ -96,64 +94,81 @@
         </div>
       </header>
 
-      <div class="switcher">
-        <div class="switcher-list" role="tablist" aria-label="Research projects" aria-orientation="vertical">
-          <button class="switch-tab" role="tab" id="tab-theseus" aria-controls="panel-theseus" aria-selected="true" tabindex="0">Theseus</button>
-          <button class="switch-tab" role="tab" id="tab-hypomap" aria-controls="panel-hypomap" aria-selected="false" tabindex="-1">HypoMap-Bench</button>
-          <button class="switch-tab" role="tab" id="tab-mars" aria-controls="panel-mars" aria-selected="false" tabindex="-1">MARS</button>
-          <button class="switch-tab" role="tab" id="tab-robots" aria-controls="panel-robots" aria-selected="false" tabindex="-1">Reliable robot teams</button>
+      <article class="project" id="hypomap-bench" aria-labelledby="hypomap-title">
+        <div class="project-copy">
+          <h3 id="hypomap-title"><a href="#hypomap-bench">HypoMap-Bench</a></h3>
+          <p class="question">Can a language model tell when a scientific claim should stay as it is?</p>
+          <p>I built a benchmark of <strong>3,178 tasks from 722 studies</strong>. In paired tasks, a single phrase changes whether the evidence supports a claim.</p>
+          <p>Fine-tuning Qwen3-8B on the benchmark cut its rate of unnecessary edits <strong>from 38% to 20%</strong>.</p>
+          <div class="project-links">
+            <a href="assets/papers/hypomap-bench.pdf" target="_blank" rel="noopener" aria-label="HypoMap-Bench paper (PDF)">Paper</a>
+            <a href="https://github.com/Liwu-Yu/HypoMap-Bench" target="_blank" rel="noopener noreferrer">Code</a>
+            <a href="https://github.com/Liwu-Yu/HypoMap-Bench/tree/main/data" target="_blank" rel="noopener noreferrer">Dataset</a>
+            <a href="assets/hypomap-bench.svg" data-lightbox data-title="HypoMap-Bench" data-description="Research papers supply the evidence for hypothesis maps. A model proposes an update, which is evaluated on validity, decision, scope, correctness and map quality.">Diagram</a>
+          </div>
         </div>
+        <section class="example" id="try-hypomap" aria-labelledby="example-title" hidden>
+          <div class="example-head">
+            <h4 id="example-title">Try a task</h4>
+            <span id="progress">1 of 2</span>
+          </div>
+          <p class="evidence"><strong>Evidence</strong> The device’s output recovered after one exposure to high humidity.</p>
+          <div id="task" aria-live="polite" aria-atomic="true">
+            <p id="claim"></p>
+          </div>
+          <div id="choices" role="group" aria-label="Would you keep or revise the claim?" aria-describedby="claim">
+            <button type="button" data-answer="keep">Keep the claim</button>
+            <button type="button" data-answer="revise">Revise it</button>
+          </div>
+          <div id="answer" hidden>
+            <p id="feedback" tabindex="-1"></p>
+            <button type="button" id="advance">Next claim</button>
+          </div>
+          <a class="example-source" href="assets/papers/hypomap-bench.pdf#page=4" target="_blank" rel="noopener">Adapted from Figure 2</a>
+        </section>
+      </article>
 
-        <div class="switcher-panels">
-          <article class="panel" role="tabpanel" id="panel-theseus" aria-labelledby="tab-theseus" tabindex="0">
-            <a class="panel-media" href="assets/theseus.svg" data-lightbox data-title="Theseus — decompose, trace, replan">
-              <img src="assets/theseus.svg" width="1050" height="500" alt="Theseus in three steps: AI breaks a main hypothesis into sub-hypotheses and experiments; each branch keeps its rationale, literature evidence, and confidence; uploaded results are interpreted and turned into candidate next steps for review." fetchpriority="high">
-              <span class="sr-only">Enlarge image</span>
-            </a>
-            <div class="panel-body">
-              <p class="panel-kicker">Human–AI interaction</p>
-              <h3>Theseus</h3>
-              <p>Theseus is a graph-based workspace where researchers and AI agents break down hypotheses, review experiment protocols, interpret results, and decide what to investigate next. Proposed changes stay visible and reviewable before they become part of the workspace.</p>
-            </div>
-          </article>
-
-          <article class="panel" role="tabpanel" id="panel-hypomap" aria-labelledby="tab-hypomap" tabindex="0" hidden>
-            <a class="panel-media" href="assets/hypomap-bench.svg" data-lightbox data-title="HypoMap-Bench — build, solve, score">
-              <img src="assets/hypomap-bench.svg" width="1050" height="500" alt="HypoMap-Bench in three steps: 3,178 tasks built from 722 studies pass quality control; a model reads a hypothesis map and answers with a structured operation; answers are scored by rule checks and an LLM judge whose map-quality ratings agree with experts (ρ = .83)." loading="lazy">
-              <span class="sr-only">Enlarge image</span>
-            </a>
-            <div class="panel-body">
-              <p class="panel-kicker">AI for science</p>
-              <h3>HypoMap-Bench</h3>
-              <p>A benchmark that tests how well language models audit, repair, and extend hypothesis maps built from research papers. Models have to judge what the evidence supports, find gaps, and propose a justified next step.</p>
-            </div>
-          </article>
-
-          <article class="panel" role="tabpanel" id="panel-mars" aria-labelledby="tab-mars" tabindex="0" hidden>
-            <a class="panel-media" href="assets/mars.svg" data-lightbox data-title="MARS — protocol-to-robot pipeline">
-              <img src="assets/mars.svg" width="1050" height="500" alt="MARS pipeline: a laboratory protocol passes through deterministic validation before robot execution." loading="lazy">
-              <span class="sr-only">Enlarge image</span>
-            </a>
-            <div class="panel-body">
-              <p class="panel-kicker">Lab automation</p>
-              <h3>MARS</h3>
-              <p>MARS (Modular Agentic Robot Scientist) connects a planning conversation with a digital twin of the lab bench. Language models propose a protocol; deterministic code validates and schedules it against the actual layout.</p>
-            </div>
-          </article>
-
-          <article class="panel" role="tabpanel" id="panel-robots" aria-labelledby="tab-robots" tabindex="0" hidden>
-            <a class="panel-media" href="assets/robot-teams.svg" data-lightbox data-title="Reliable robot teams — reference handoff">
-              <img src="assets/robot-teams.svg" width="1050" height="500" alt="Two robot scouts share object references with a coordinator and a robot arm." loading="lazy">
-              <span class="sr-only">Enlarge image</span>
-            </a>
-            <div class="panel-body">
-              <p class="panel-kicker">Multi-agent systems</p>
-              <h3>Reliable robot teams</h3>
-              <p>A handoff can sound correct while pointing at the wrong object. This work studies silent reference failures in teams of language-model-driven robots, using a simulated testbed to trace where evidence is introduced, lost, or misread.</p>
-            </div>
-          </article>
+      <article class="project" id="theseus" aria-labelledby="theseus-title">
+        <div class="project-copy">
+          <h3 id="theseus-title"><a href="#theseus">Theseus</a></h3>
+          <p class="question">How can scientists steer an AI research plan as new results come in?</p>
+          <p>I co-led Theseus and built its workspace. Scientists can trace each proposed experiment back to a claim, see the agent’s reasoning, and decide which changes to accept.</p>
+          <p>In a study with <strong>16 scientists</strong>, participants reported more control and lower workload than with a document-based AI assistant.</p>
         </div>
-      </div>
+        <a class="project-figure" href="assets/theseus.svg" data-lightbox data-title="Theseus">
+          <img src="assets/theseus.svg" width="1050" height="500" alt="Theseus breaks a hypothesis into branches, records the reasoning and evidence for each, and proposes next steps for review.">
+          <span>Enlarge diagram</span>
+        </a>
+      </article>
+
+      <article class="project" id="robot-teams" aria-labelledby="robots-title">
+        <div class="project-copy">
+          <h3 id="robots-title"><a href="#robot-teams">Reliable robot teams</a></h3>
+          <p class="question">How can a robot deliver the wrong bin and still report success?</p>
+          <p>I traced requests across a team of robots in a simulated warehouse. At each handoff, I checked whether the robots still meant the same object as the person who asked for it.</p>
+          <p>Across <strong>300 simulated scenes</strong>, the LLM-driven fleets delivered the wrong bin and reported success on <strong>8–10% of workers’ requests</strong>.</p>
+          <div class="project-links">
+            <a href="assets/papers/robot-fleet-references.pdf" target="_blank" rel="noopener" aria-label="Robot fleet capstone report (PDF)">Capstone report</a>
+          </div>
+        </div>
+        <a class="project-figure" href="assets/robot-teams.svg" data-lightbox data-title="A lost reference">
+          <img src="assets/robot-teams.svg" width="1050" height="500" alt="In an earlier simulation, a scout drops the location of a red mug from its message. The arm picks up a different red mug.">
+          <span>Enlarge earlier handoff example</span>
+        </a>
+      </article>
+
+      <article class="project" id="mars" aria-labelledby="mars-title">
+        <div class="project-copy">
+          <h3 id="mars-title"><a href="#mars">MARS</a></h3>
+          <p class="question">Can a robot carry out the plan an AI assistant proposes?</p>
+          <p>At UCLA’s Di Carlo Lab, I built the planner and compiler for the Modular Agentic Robot Scientist. The compiler checks each proposed plan against the equipment on the bench.</p>
+          <p>Our workstation completed <strong>three workflows</strong> from start to finish, with ten automated checks before each run.</p>
+        </div>
+        <a class="project-figure" href="assets/mars.svg" data-lightbox data-title="MARS">
+          <img src="assets/mars.svg" width="1050" height="500" alt="The planner proposes a protocol, the compiler checks it against a digital model of the bench, and the robot follows the resulting schedule." loading="lazy">
+          <span>Enlarge diagram</span>
+        </a>
+      </article>
 
       <div class="also">
         <div class="also-head">
@@ -185,14 +200,25 @@
 
       <ol class="pubs">
         <li class="pub">
-          <h3>HypoMap-Bench: Can Language Models Understand the Process of Hypothesis Validation?</h3>
+          <h3><a href="assets/papers/hypomap-bench.pdf" target="_blank" rel="noopener">HypoMap-Bench: Can Language Models Understand the Process of Hypothesis Validation?</a></h3>
           <p class="pub-authors"><strong>Liwu Yu</strong>, Jiarui Cui, Youngseung Jeon, Xiang ‘Anthony’ Chen</p>
-          <p class="pub-meta"><span>Preprint, 2026</span><a class="text-link" href="assets/papers/hypomap-bench.pdf" target="_blank" rel="noopener">PDF</a></p>
+          <p class="takeaway">Training on hypothesis maps helped Qwen3-8B leave well-supported claims alone.</p>
+          <div class="pub-meta">
+            <span>Preprint, 2026</span>
+            <a class="text-link" href="assets/papers/hypomap-bench.pdf" target="_blank" rel="noopener" aria-label="Open HypoMap-Bench PDF">PDF</a>
+            <a class="text-link" href="#try-hypomap">Try a task</a>
+            <a class="text-link" href="https://github.com/Liwu-Yu/HypoMap-Bench" target="_blank" rel="noopener noreferrer">Code and data</a>
+          </div>
         </li>
         <li class="pub">
-          <h3>Delivered, Escalated, or Silently Wrong: Where References Fail in LLM Robot Fleets</h3>
+          <h3><a href="assets/papers/robot-fleet-references.pdf" target="_blank" rel="noopener">Delivered, Escalated, or Silently Wrong: Where References Fail in LLM Robot Fleets</a></h3>
           <p class="pub-authors"><strong>Liwu Yu</strong>. Advised by Songwu Lu</p>
-          <p class="pub-meta"><span>M.S. capstone report, UCLA, 2026</span><a class="text-link" href="assets/papers/robot-fleet-references.pdf" target="_blank" rel="noopener">PDF</a></p>
+          <p class="takeaway">Silent failures fell to about 1% on jobs where a barcode or a unique description identified the bin.</p>
+          <div class="pub-meta">
+            <span>M.S. capstone report, UCLA, 2026</span>
+            <a class="text-link" href="assets/papers/robot-fleet-references.pdf" target="_blank" rel="noopener" aria-label="Open robot fleet report PDF">PDF</a>
+            <a class="text-link" href="#robot-teams">Project</a>
+          </div>
         </li>
       </ol>
     </section>
@@ -283,7 +309,6 @@
             <a href="https://github.com/Liwu-Yu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
             <a href="https://www.linkedin.com/in/liwuyu0124" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
           </div>
-          <img class="portrait" src="assets/liwu.webp" width="800" height="1000" alt="Liwu Yu" loading="lazy">
         </div>
         <dl class="facts">
           <div><dt>Education</dt><dd><strong>M.S. Computer Science</strong><span>UCLA · Expected Dec 2026</span></dd><dd><strong>B.S. Computer Science</strong><span>UCLA · 2024</span></dd></div>
@@ -309,11 +334,13 @@
   <dialog class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-head">
       <h2 id="lightbox-title">Image</h2>
+      <button type="button" class="zoom-toggle" aria-controls="lightbox-img">Zoom in</button>
       <button type="button" class="icon-btn lightbox-close" aria-label="Close image">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="lightbox-body"><img id="lightbox-img" alt=""></div>
+    <p id="pan-hint" hidden>Scroll the diagram to explore it.</p>
+    <div class="lightbox-body" tabindex="0" role="region" aria-label="Diagram"><img id="lightbox-img" alt=""></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

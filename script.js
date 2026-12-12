@@ -2,7 +2,6 @@
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Theme ---------- */
 const themePicker = $('.theme-picker');
@@ -68,23 +67,6 @@ function toast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
 }
 
-/* ---------- Rotating word ---------- */
-const rotWord = $('.rotator-word');
-const words = ['scientific discovery', 'human–AI collaboration', 'reliable robot teams'];
-if (rotWord && !reduceMotion) {
-  let i = 0;
-  setInterval(() => {
-    i = (i + 1) % words.length;
-    rotWord.classList.add('out');
-    setTimeout(() => {
-      rotWord.textContent = words[i];
-      rotWord.classList.remove('out');
-      rotWord.classList.add('in');
-      requestAnimationFrame(() => requestAnimationFrame(() => rotWord.classList.remove('in')));
-    }, 350);
-  }, 3200);
-}
-
 /* ---------- Local time + status ---------- */
 const timeEl = $('#la-time');
 const statusEl = $('#la-status');
@@ -105,51 +87,100 @@ function updateClock() {
   timeEl.dateTime = now.toISOString();
   const hour = Number(hourFmt.format(now)) % 24;
   const status = statuses.find(([until]) => hour < until)[1];
-  statusEl.innerHTML = `Liwu is probably <em>${status}</em>.`;
+  statusEl.textContent = `Probably ${status}.`;
 }
 updateClock();
 setInterval(updateClock, 20000);
 
-/* ---------- Tabs (research + interests) ---------- */
-function setupTabs(list, { onSelect } = {}) {
-  const tabs = $$('[role="tab"]', list);
-  const vertical = list.getAttribute('aria-orientation') === 'vertical';
-  function select(tab, focus) {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      panel.hidden = !on;
-    });
-    if (focus) tab.focus();
-    onSelect?.(tab);
-  }
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', e => {
-      const prev = vertical ? ['ArrowUp', 'ArrowLeft'] : ['ArrowLeft', 'ArrowUp'];
-      const next = vertical ? ['ArrowDown', 'ArrowRight'] : ['ArrowRight', 'ArrowDown'];
-      let target;
-      if (prev.includes(e.key)) target = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (next.includes(e.key)) target = tabs[(i + 1) % tabs.length];
-      else if (e.key === 'Home') target = tabs[0];
-      else if (e.key === 'End') target = tabs[tabs.length - 1];
-      if (!target) return;
-      e.preventDefault();
-      select(target, true);
-    });
+/* ---------- HypoMap-Bench example ---------- */
+const claims = [
+  {
+    text: 'The device’s output recovers over repeated cycles of high humidity.',
+    answer: 'revise',
+    reason: 'Only one exposure was tested. The claim about repeated cycles goes beyond the evidence.',
+  },
+  {
+    text: 'The device’s output recovers after one exposure to high humidity.',
+    answer: 'keep',
+    reason: 'This claim matches the single exposure in the study. Changing “repeated cycles” to “one exposure” changes the right decision.',
+  },
+];
+
+const example = $('.example');
+const choices = $('#choices');
+const answer = $('#answer');
+const advance = $('#advance');
+const feedback = $('#feedback');
+let claimIndex = 0;
+
+function showClaim() {
+  $('#progress').textContent = `${claimIndex + 1} of ${claims.length}`;
+  $('#claim').textContent = `“${claims[claimIndex].text}”`;
+  answer.hidden = true;
+  choices.hidden = false;
+}
+$$('[data-answer]', choices).forEach(button => {
+  button.addEventListener('click', () => {
+    const claim = claims[claimIndex];
+    const verdict = document.createElement('strong');
+    const decision = claim.answer === 'revise' ? 'Revise it.' : 'Keep the claim.';
+    verdict.textContent = button.dataset.answer === claim.answer ? 'Correct. ' + decision : decision;
+    feedback.replaceChildren(verdict, ' ' + claim.reason);
+    advance.textContent = claimIndex === claims.length - 1 ? 'Try again' : 'Next claim';
+    choices.hidden = true;
+    answer.hidden = false;
+    feedback.focus();
+  });
+});
+advance.addEventListener('click', () => {
+  claimIndex = (claimIndex + 1) % claims.length;
+  showClaim();
+  $('button', choices).focus();
+});
+showClaim();
+example.hidden = false;
+
+/* ---------- Interests ---------- */
+const tabs = $$('.segmented [role="tab"]');
+function selectInterest(active) {
+  tabs.forEach(tab => {
+    const selected = tab === active;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
   });
 }
-setupTabs($('.switcher-list'), {
-  onSelect: tab => tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }),
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectInterest(tab));
+  tab.addEventListener('keydown', event => {
+    const index = {
+      ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+      ArrowRight: (i + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    selectInterest(tabs[index]);
+    tabs[index].focus();
+  });
 });
-setupTabs($('.segmented'));
 
 /* ---------- Lightbox ---------- */
 const lightbox = $('.lightbox');
 const lightboxImg = $('#lightbox-img');
+const diagram = $('.lightbox-body');
+const zoom = $('.zoom-toggle');
 let lightboxTrigger;
+
+function setZoom(enlarged) {
+  diagram.classList.toggle('zoomed', enlarged);
+  zoom.textContent = enlarged ? 'Fit to screen' : 'Zoom in';
+  $('#pan-hint').hidden = !enlarged;
+  diagram.scrollTop = 0;
+  diagram.scrollLeft = 0;
+}
+zoom.addEventListener('click', () => setZoom(!diagram.classList.contains('zoomed')));
 if (typeof lightbox.showModal === 'function') {
   $$('[data-lightbox]').forEach(link => {
     link.addEventListener('click', e => {
@@ -157,9 +188,10 @@ if (typeof lightbox.showModal === 'function') {
       e.preventDefault();
       lightboxTrigger = link;
       lightboxImg.src = link.href;
-      lightboxImg.alt = $('img', link).alt;
+      lightboxImg.alt = link.dataset.description || $('img', link).alt;
       $('#lightbox-title').textContent = link.dataset.title;
       lightbox.showModal();
+      setZoom(diagram.clientWidth < 920);
       document.body.classList.add('lightbox-open');
     });
   });
@@ -183,6 +215,7 @@ function markNav() {
   navLinks.forEach(a => (a === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
 addEventListener('scroll', markNav, { passive: true });
+addEventListener('resize', markNav);
 markNav();
 
 /* ---------- A small secret ---------- */
